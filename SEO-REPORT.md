@@ -3,7 +3,7 @@
 **Original audit:** 2026-11-24  
 **Latest revalidation:** 2026-12-06  
 **Site:** https://www.thesocialorbit.in/  
-**Project scope:** Static website source plus live deployment validation. The currently verified public sitemap and routes are healthy; the latest local SEO metadata, image-dimension, and copy updates have not been deployed.
+**Project scope:** Static website source plus live deployment validation. The 2026-12-06 website updates are deployed; the live homepage description, six page-specific social preview images, requested Agent C/H assets, sitemap, and robots file were verified at the production domain.
 
 ## Current revalidation — 2026-12-06
 
@@ -13,8 +13,8 @@
 - All 428 statically authored HTML image elements have alt attributes and explicit dimensions. The four shared navigation/footer/chat images injected by `site.js` also have measured dimensions. The 67 external images were measured from their assets rather than guessed.
 - Homepage, shared footer, and selected page descriptions now describe The Social Orbit as Mumbai-based and serving brands across India and the UAE, including Dubai. Organization and Service `areaServed` data explicitly includes India and the UAE. No Dubai office or physical team is claimed.
 - Added a Clients link to the shared desktop header; the mobile menu already had it. The link was browser-tested and its destination returns HTTP 200.
-- Social-share image metadata was updated locally for the About, Services, Work, Process, Team, and Estimator pages. These local image-preview changes are not live until deployment; the homepage keeps its existing homepage-specific share image.
-- The Clients page collaboration image was replaced locally with the user-provided artwork. No CSS, layout, routes, forms, calculator behavior, contact links, WhatsApp links, `robots.txt`, or sitemap contents were changed. The latest SEO metadata, image-dimension, and copy updates remain local and have not been deployed.
+- Social-share image metadata is deployed and verified for the About, Services, Work, Process, Team, and Estimator pages; the homepage keeps its existing homepage-specific share image.
+- The Clients page collaboration image and requested team/media updates are deployed. The stylesheet includes presentation updates; routes, forms, calculator behavior, contact links, WhatsApp links, `robots.txt`, and sitemap contents were not changed in this deployment.
 - Search Console indexing, rankings, and Core Web Vitals were not available for verification; no ranking or performance-score improvement is claimed.
 
 The sections below preserve the earlier baseline and implementation notes. Where their status differs from the current revalidation above, use the current revalidation as the source of truth.
