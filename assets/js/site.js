@@ -11,14 +11,14 @@
         <div class="cursor-dot" aria-hidden="true"></div>
         <div class="live" aria-hidden="true">
           <div class="live__inner">
-            <span class="dot"></span><span>LIVE</span><span><b>Mumbai</b> production pod active</span><span><b>Dubai</b> brand films in pipeline</span><span><b>12</b> edits moving today</span><span><b>AI</b> ad film sprint online</span><span><b>VFX</b> plates in review</span><span>WhatsApp +91 97699 73899</span>
-            <span class="dot"></span><span>LIVE</span><span><b>Mumbai</b> production pod active</span><span><b>Dubai</b> brand films in pipeline</span><span><b>12</b> edits moving today</span><span><b>AI</b> ad film sprint online</span><span><b>VFX</b> plates in review</span><span>WhatsApp +91 97699 73899</span>
+            <span class="dot"></span><span>LIVE</span><span><b>Mumbai</b> production pod active</span><span><b>Dubai</b> brands served from Mumbai</span><span><b>12</b> edits moving today</span><span><b>AI</b> ad film sprint online</span><span><b>VFX</b> plates in review</span><span>WhatsApp +91 97699 73899</span>
+            <span class="dot"></span><span>LIVE</span><span><b>Mumbai</b> production pod active</span><span><b>Dubai</b> brands served from Mumbai</span><span><b>12</b> edits moving today</span><span><b>AI</b> ad film sprint online</span><span><b>VFX</b> plates in review</span><span>WhatsApp +91 97699 73899</span>
           </div>
         </div>
         <div class="nav-wrap">
           <nav class="nav" aria-label="Primary navigation">
             <a class="nav__brand" href="index.html" data-magnetic>
-              <img class="nav__logo" src="assets/images/social-orbit-wide-white.png" alt="The Social Orbit">
+              <img class="nav__logo" src="assets/images/social-orbit-wide-white.png" alt="The Social Orbit" width="3000" height="1181">
             </a>
             <div class="nav__links">
               <a class="nav__link" data-nav href="index.html">Home</a>
@@ -28,6 +28,7 @@
               <a class="nav__link" data-nav href="calculator.html">Estimator</a>
               <a class="nav__link" data-nav href="about.html">About</a>
               <a class="nav__link" data-nav href="team.html">Team</a>
+              <a class="nav__link" data-nav href="clients.html">Clients</a>
             </div>
             <a class="nav__cta" href="contact.html" data-magnetic>Start Project <span class="arrow">&rarr;</span></a>
             <button class="nav__burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" data-menu-open>
@@ -50,7 +51,7 @@
             <a class="menu__item" href="contact.html"><span class="menu__n">07</span><span class="menu__t">Contact</span><span class="menu__a">&rarr;</span></a>
           </nav>
           <div class="menu__foot">
-            <span>Mumbai | Dubai</span>
+            <span>Mumbai | Dubai clients</span>
             <span>webthesocialorbit@gmail.com</span>
           </div>
         </aside>
@@ -64,10 +65,10 @@
             <div class="foot__top">
               <div>
                 <div class="foot__brand">
-                  <img src="assets/images/social-orbit-mark.png" alt="">
+                  <img src="assets/images/social-orbit-mark.png" alt="" width="1920" height="1920">
                   <div><strong>Social Orbit</strong><small>Production | Post Production | Marketing</small></div>
                 </div>
-                <p>Mumbai and Dubai creative partner for films, post-production, branding, websites and AI-powered execution.</p>
+                <p>Mumbai-based creative partner serving brands across India and the UAE, including Dubai.</p>
               </div>
               <div>
                 <h4>Studio</h4>
@@ -100,8 +101,9 @@
             <div class="foot__word">The Social Orbit</div>
             <div class="foot__bottom">
               <span>2026 The Social Orbit</span>
-              <span>Mumbai | Dubai</span>
+              <span>Mumbai | Dubai clients</span>
               <span>/thesocialorbit</span>
+              <a href="sitemap.xml">Sitemap</a>
             </div>
           </div>
         </footer>
@@ -110,6 +112,155 @@
   }
 
   renderChrome();
+
+  function initVisitorInfo() {
+    if (document.querySelector("[data-visitor-info]")) return;
+
+    const visitorInfo = document.createElement("section");
+    visitorInfo.className = "visitor-info";
+    visitorInfo.dataset.visitorInfo = "";
+    visitorInfo.setAttribute("aria-label", "Your local time and location");
+    visitorInfo.innerHTML = `
+      <button class="visitor-info__drag-handle" type="button" data-visitor-info-drag aria-label="Move the live time bar" title="Drag or use arrow keys to move">
+        <span aria-hidden="true"></span>
+      </button>
+      <span class="visitor-info__live" aria-hidden="true">Live</span>
+      <time class="visitor-info__time" data-visitor-time aria-label="Your local time"></time>
+      <span class="visitor-info__zone" data-visitor-timezone></span>
+      <button class="visitor-info__button" type="button" data-visitor-location aria-describedby="visitor-info-location-status" title="Optional. Coordinates stay on this device and are not sent elsewhere.">Share location</button>
+      <span class="visitor-info__message" id="visitor-info-location-status" data-visitor-location-message aria-live="polite">Location is optional. Coordinates are not stored or sent.</span>
+    `;
+    document.body.appendChild(visitorInfo);
+
+    const time = visitorInfo.querySelector("[data-visitor-time]");
+    const timeZone = visitorInfo.querySelector("[data-visitor-timezone]");
+    const locationButton = visitorInfo.querySelector("[data-visitor-location]");
+    const locationMessage = visitorInfo.querySelector("[data-visitor-location-message]");
+    const dragHandle = visitorInfo.querySelector("[data-visitor-info-drag]");
+    const timeFormatter = new Intl.DateTimeFormat(undefined, {
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit"
+    });
+    let dragState = null;
+
+    function updateClock() {
+      const now = new Date();
+      time.dateTime = now.toISOString();
+      time.textContent = timeFormatter.format(now);
+    }
+
+    function positionVisitorInfo(left, top) {
+      const rect = visitorInfo.getBoundingClientRect();
+      const maxLeft = Math.max(0, window.innerWidth - rect.width);
+      const maxTop = Math.max(0, window.innerHeight - rect.height);
+      visitorInfo.style.left = `${Math.max(0, Math.min(left, maxLeft))}px`;
+      visitorInfo.style.top = `${Math.max(0, Math.min(top, maxTop))}px`;
+      visitorInfo.style.right = "auto";
+      visitorInfo.style.bottom = "auto";
+    }
+
+    timeZone.textContent = new Intl.DateTimeFormat().resolvedOptions().timeZone || "Device time zone";
+    updateClock();
+    window.setInterval(updateClock, 1000);
+
+    dragHandle.addEventListener("pointerdown", (event) => {
+      if (dragState || (event.pointerType === "mouse" && event.button !== 0)) return;
+
+      const rect = visitorInfo.getBoundingClientRect();
+      dragState = {
+        pointerId: event.pointerId,
+        startX: event.clientX,
+        startY: event.clientY,
+        left: rect.left,
+        top: rect.top
+      };
+      visitorInfo.classList.add("is-dragging");
+      dragHandle.setPointerCapture(event.pointerId);
+      event.preventDefault();
+    });
+
+    dragHandle.addEventListener("pointermove", (event) => {
+      if (!dragState || event.pointerId !== dragState.pointerId) return;
+      positionVisitorInfo(
+        dragState.left + event.clientX - dragState.startX,
+        dragState.top + event.clientY - dragState.startY
+      );
+    });
+
+    function endDrag(event) {
+      if (!dragState || event.pointerId !== dragState.pointerId) return;
+      dragState = null;
+      visitorInfo.classList.remove("is-dragging");
+    }
+
+    dragHandle.addEventListener("pointerup", endDrag);
+    dragHandle.addEventListener("pointercancel", endDrag);
+    dragHandle.addEventListener("keydown", (event) => {
+      const movement = event.shiftKey ? 40 : 12;
+      const offsets = {
+        ArrowLeft: [-movement, 0],
+        ArrowUp: [0, -movement],
+        ArrowRight: [movement, 0],
+        ArrowDown: [0, movement]
+      };
+      const offset = offsets[event.key];
+      if (!offset) return;
+
+      event.preventDefault();
+      const rect = visitorInfo.getBoundingClientRect();
+      positionVisitorInfo(rect.left + offset[0], rect.top + offset[1]);
+    });
+
+    window.addEventListener("resize", () => {
+      if (!visitorInfo.style.top) return;
+      const rect = visitorInfo.getBoundingClientRect();
+      positionVisitorInfo(rect.left, rect.top);
+    });
+
+    locationButton.addEventListener("click", () => {
+      if (!window.isSecureContext) {
+        locationMessage.textContent = "Location sharing requires a secure HTTPS connection.";
+        return;
+      }
+
+      if (!navigator.geolocation) {
+        locationMessage.textContent = "Location sharing is not supported by this browser.";
+        return;
+      }
+
+      locationButton.disabled = true;
+      locationButton.textContent = "Requesting location...";
+      locationButton.setAttribute("aria-label", "Waiting for location permission");
+      locationMessage.textContent = "Waiting for your permission...";
+
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          const { latitude, longitude, accuracy } = position.coords;
+          const coordinates = `${latitude.toFixed(3)}, ${longitude.toFixed(3)}`;
+          const locationDetails = `Approximate coordinates ${coordinates}; accuracy ±${Math.round(accuracy)} meters. Not stored or sent.`;
+          locationMessage.textContent = locationDetails;
+          locationButton.disabled = false;
+          locationButton.textContent = coordinates;
+          locationButton.title = locationDetails;
+          locationButton.setAttribute("aria-label", `${locationDetails} Click to refresh.`);
+        },
+        (error) => {
+          const messages = {
+            1: "Permission denied. Allow location access in your browser settings to try again.",
+            2: "Your location is currently unavailable. Please try again.",
+            3: "Location request timed out. Please try again."
+          };
+          locationMessage.textContent = messages[error.code] || "Unable to get your location. Please try again.";
+          locationButton.disabled = false;
+          locationButton.textContent = "Try again";
+          locationButton.title = locationMessage.textContent;
+          locationButton.setAttribute("aria-label", "Try sharing your location again");
+        },
+        { enableHighAccuracy: false, maximumAge: 60000, timeout: 10000 }
+      );
+    });
+  }
 
   function initOrbitChat() {
     if (document.querySelector("[data-orbit-chat]")) return;
@@ -121,7 +272,7 @@
       <section class="orbit-chat__panel" aria-label="Chat with Bharat AI" aria-hidden="true">
         <header class="orbit-chat__head">
           <div class="orbit-chat__identity">
-            <img class="orbit-chat__avatar" src="assets/images/orbit-ai-assistant.png" alt="">
+            <img class="orbit-chat__avatar" src="assets/images/orbit-ai-assistant.png" alt="" width="384" height="723">
             <div>
               <strong class="orbit-chat__name">Bharat AI</strong>
               <span class="orbit-chat__status">Online</span>
@@ -154,7 +305,7 @@
       </section>
       <span class="orbit-chat__badge">Chat with Bharat AI</span>
       <button class="orbit-chat__toggle" type="button" aria-label="Open Bharat AI chat" aria-expanded="false">
-        <img src="assets/images/orbit-ai-assistant.png" alt="Bharat AI assistant">
+        <img src="assets/images/orbit-ai-assistant.png" alt="Bharat AI assistant" width="384" height="723">
       </button>
     `;
     document.body.appendChild(chat);
@@ -770,17 +921,31 @@
   }
 
   function initReveal() {
+    const sections = document.querySelectorAll("main > section:not(.hero):not(.subhero)");
+    sections.forEach((section) => section.classList.add("reveal", "reveal--section"));
+
     const items = document.querySelectorAll(".reveal");
     if (!items.length) return;
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-in");
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.16, rootMargin: "0px 0px -8% 0px" });
-    items.forEach((item) => observer.observe(item));
+
+    if (!("IntersectionObserver" in window)) {
+      items.forEach((item) => item.classList.add("is-in"));
+      return;
+    }
+
+    function observeRevealItems(targets, threshold) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-in");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold, rootMargin: "0px 0px -8% 0px" });
+      targets.forEach((target) => observer.observe(target));
+    }
+
+    observeRevealItems(document.querySelectorAll(".reveal--section"), 0.01);
+    observeRevealItems(document.querySelectorAll(".reveal:not(.reveal--section)"), 0.16);
   }
 
   function initCounters() {
@@ -903,4 +1068,5 @@
   initEstimator();
   initContactForm();
   initOrbitChat();
+  initVisitorInfo();
 })();
