@@ -11,8 +11,8 @@
         <div class="cursor-dot" aria-hidden="true"></div>
         <div class="live" aria-hidden="true">
           <div class="live__inner">
-            <span class="dot"></span><span>LIVE</span><span><b>Mumbai</b> production pod active</span><span><b>Dubai</b> brands served from Mumbai</span><span><b>12</b> edits moving today</span><span><b>AI</b> ad film sprint online</span><span><b>VFX</b> plates in review</span><span>WhatsApp +91 97699 73899</span>
-            <span class="dot"></span><span>LIVE</span><span><b>Mumbai</b> production pod active</span><span><b>Dubai</b> brands served from Mumbai</span><span><b>12</b> edits moving today</span><span><b>AI</b> ad film sprint online</span><span><b>VFX</b> plates in review</span><span>WhatsApp +91 97699 73899</span>
+            <span class="dot"></span><span>LIVE</span><span><b>Mumbai</b> production pod active</span><span><b>Dubai</b> brands served from Mumbai</span><span><b>12</b> edits moving today</span><span><b>AI</b> ad film sprint online</span><span><b>VFX</b> plates in review</span><span>WhatsApp +91 82736 06310</span>
+            <span class="dot"></span><span>LIVE</span><span><b>Mumbai</b> production pod active</span><span><b>Dubai</b> brands served from Mumbai</span><span><b>12</b> edits moving today</span><span><b>AI</b> ad film sprint online</span><span><b>VFX</b> plates in review</span><span>WhatsApp +91 82736 06310</span>
           </div>
         </div>
         <div class="nav-wrap">
@@ -30,7 +30,7 @@
               <a class="nav__link" data-nav href="team.html">Team</a>
               <a class="nav__link" data-nav href="clients.html">Clients</a>
             </div>
-            <a class="nav__cta" href="contact.html" data-magnetic>Start Project <span class="arrow">&rarr;</span></a>
+            <a class="nav__cta" href="https://wa.me/918273606310" target="_blank" rel="noopener" data-magnetic>Start Project <span class="arrow">&rarr;</span></a>
             <button class="nav__burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" data-menu-open>
               <span class="nav__burger-lines" aria-hidden="true"><span></span><span></span></span>
             </button>
@@ -89,11 +89,11 @@
                 </ul>
               </div>
               <div>
-                <h4>Say Hi</h4>
+                <h4>Contact</h4>
                 <ul>
                   <li><a href="mailto:webthesocialorbit@gmail.com">webthesocialorbit@gmail.com</a></li>
-                  <li><a href="tel:+919769973899">+91 97699 73899</a></li>
                   <li><a href="tel:+918273606310">+91 82736 06310</a></li>
+                  <li><a href="tel:+919769973899">+91 97699 73899</a></li>
                   <li><a href="https://www.thesocialorbit.in">www.thesocialorbit.in</a></li>
                 </ul>
               </div>
@@ -408,7 +408,7 @@
       const body = `${transcript}\n\nPage: ${window.location.href}`;
       const subject = "New project enquiry via Bharat AI";
       emailLink.href = `mailto:webthesocialorbit@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      whatsappLink.href = `https://wa.me/919769973899?text=${encodeURIComponent(`Hi Social Orbit, I'd like to discuss a project.\n\n${body}`)}`;
+      whatsappLink.href = `https://wa.me/918273606310?text=${encodeURIComponent(`Hi Social Orbit, I'd like to discuss a project.\n\n${body}`)}`;
     }
 
     updateLeadLinks();
@@ -1050,7 +1050,7 @@
         `Service: ${data.get("service") || ""}`,
         `Message: ${data.get("message") || ""}`
       ].join("\n");
-      window.open(`https://wa.me/919769973899?text=${encodeURIComponent(message)}`, "_blank", "noopener");
+      window.open(`https://wa.me/918273606310?text=${encodeURIComponent(message)}`, "_blank", "noopener");
     });
   }
 

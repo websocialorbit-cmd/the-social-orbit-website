@@ -3201,6 +3201,9 @@ img {
 
 .landing-visual--logos .landing-visual__info {
   width: min(300px, 60%);
+  top: 68%;
+  bottom: auto;
+  transform: translateY(-50%);
 }
 
 .subhero__logo {
@@ -4347,6 +4350,10 @@ img {
 
   .landing-visual--logos .landing-visual__logo-board {
     height: 64%;
+  }
+
+  .landing-visual--logos .landing-visual__info {
+    top: 64%;
   }
 
   .client-logo-slide__set {
