@@ -2651,13 +2651,27 @@ img {
   object-position: center 18%;
 }
 
-.team-member-card:nth-child(2) .team-member-card__photo img {
+.team-member-card:nth-child(3) .team-member-card__photo img {
   object-position: center 15%;
 }
 
 .team-member-card:hover .team-member-card__photo img {
   transform: scale(1.05);
   filter: saturate(1.18) contrast(1.08);
+}
+
+.team-member-card:nth-child(2) .team-member-card__photo img,
+.team-member-card:nth-child(3) .team-member-card__photo img,
+.team-member-card:nth-child(4) .team-member-card__photo img,
+.team-member-card:nth-child(5) .team-member-card__photo img {
+  filter: saturate(.92) contrast(1.04);
+}
+
+.team-member-card:nth-child(2):hover .team-member-card__photo img,
+.team-member-card:nth-child(3):hover .team-member-card__photo img,
+.team-member-card:nth-child(4):hover .team-member-card__photo img,
+.team-member-card:nth-child(5):hover .team-member-card__photo img {
+  filter: saturate(1) contrast(1.04);
 }
 
 .team-member-card__body {
