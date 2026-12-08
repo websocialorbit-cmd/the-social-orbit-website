@@ -29,6 +29,7 @@
               <a class="nav__link" data-nav href="about.html">About</a>
               <a class="nav__link" data-nav href="team.html">Team</a>
               <a class="nav__link" data-nav href="clients.html">Clients</a>
+              <a class="nav__link" data-nav href="contact.html">Contact</a>
             </div>
             <a class="nav__cta" href="https://wa.me/918273606310" target="_blank" rel="noopener" data-magnetic>Start Project <span class="arrow">&rarr;</span></a>
             <button class="nav__burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" data-menu-open>
@@ -52,7 +53,7 @@
           </nav>
           <div class="menu__foot">
             <span>Mumbai | Dubai clients</span>
-            <span>webthesocialorbit@gmail.com</span>
+            <span>websocialorbit@gmail.com</span>
           </div>
         </aside>
         <div class="menu-scrim" data-menu-scrim aria-hidden="true"></div>
@@ -90,11 +91,11 @@
               </div>
               <div>
                 <h4>Contact</h4>
-                <ul>
-                  <li><a href="mailto:webthesocialorbit@gmail.com">webthesocialorbit@gmail.com</a></li>
-                  <li><a href="tel:+918273606310">+91 82736 06310</a></li>
-                  <li><a href="tel:+919769973899">+91 97699 73899</a></li>
-                  <li><a href="https://www.thesocialorbit.in">www.thesocialorbit.in</a></li>
+                <ul class="foot__contact">
+                  <li><a href="mailto:websocialorbit@gmail.com"><svg class="foot__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m4 7 8 6 8-6"></path></svg><span>websocialorbit@gmail.com</span></a></li>
+                  <li><a href="tel:+918273606310"><svg class="foot__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-3 2a15 15 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2Z"></path></svg><span>+91 82736 06310</span></a></li>
+                  <li><a href="tel:+919769973899"><svg class="foot__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-3 2a15 15 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2Z"></path></svg><span>+91 97699 73899</span></a></li>
+                  <li><a href="https://www.instagram.com/the_social_orbit/" target="_blank" rel="noopener noreferrer" aria-label="Follow The Social Orbit on Instagram"><svg class="foot__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r=".75"></circle></svg><span>Instagram</span></a></li>
                 </ul>
               </div>
             </div>
@@ -103,7 +104,7 @@
               <span>2026 The Social Orbit</span>
               <span>Mumbai | Dubai clients</span>
               <span>/thesocialorbit</span>
-              <a href="sitemap.xml">Sitemap</a>
+              <a href="sitemap.html">Sitemap</a>
             </div>
           </div>
         </footer>
@@ -126,14 +127,14 @@
       </button>
       <span class="visitor-info__live" aria-hidden="true">Live</span>
       <time class="visitor-info__time" data-visitor-time aria-label="Your local time"></time>
-      <span class="visitor-info__zone" data-visitor-timezone></span>
+      <span class="visitor-info__zone" data-visitor-location-display aria-live="polite"></span>
       <button class="visitor-info__button" type="button" data-visitor-location aria-describedby="visitor-info-location-status" title="Optional. Coordinates stay on this device and are not sent elsewhere.">Share location</button>
       <span class="visitor-info__message" id="visitor-info-location-status" data-visitor-location-message aria-live="polite">Location is optional. Coordinates are not stored or sent.</span>
     `;
     document.body.appendChild(visitorInfo);
 
     const time = visitorInfo.querySelector("[data-visitor-time]");
-    const timeZone = visitorInfo.querySelector("[data-visitor-timezone]");
+    const locationDisplay = visitorInfo.querySelector("[data-visitor-location-display]");
     const locationButton = visitorInfo.querySelector("[data-visitor-location]");
     const locationMessage = visitorInfo.querySelector("[data-visitor-location-message]");
     const dragHandle = visitorInfo.querySelector("[data-visitor-info-drag]");
@@ -160,7 +161,7 @@
       visitorInfo.style.bottom = "auto";
     }
 
-    timeZone.textContent = new Intl.DateTimeFormat().resolvedOptions().timeZone || "Device time zone";
+    locationDisplay.textContent = new Intl.DateTimeFormat().resolvedOptions().timeZone || "Device time zone";
     updateClock();
     window.setInterval(updateClock, 1000);
 
@@ -237,13 +238,15 @@
       navigator.geolocation.getCurrentPosition(
         (position) => {
           const { latitude, longitude, accuracy } = position.coords;
-          const coordinates = `${latitude.toFixed(3)}, ${longitude.toFixed(3)}`;
-          const locationDetails = `Approximate coordinates ${coordinates}; accuracy ±${Math.round(accuracy)} meters. Not stored or sent.`;
+          const coordinates = `${latitude.toFixed(6)}, ${longitude.toFixed(6)}`;
+          const locationDetails = `Coordinates ${coordinates}; accuracy ±${Math.round(accuracy)} meters. Not stored or sent.`;
+          locationDisplay.textContent = coordinates;
+          locationDisplay.title = locationDetails;
           locationMessage.textContent = locationDetails;
           locationButton.disabled = false;
-          locationButton.textContent = coordinates;
+          locationButton.textContent = "Refresh";
           locationButton.title = locationDetails;
-          locationButton.setAttribute("aria-label", `${locationDetails} Click to refresh.`);
+          locationButton.setAttribute("aria-label", `Refresh location. ${locationDetails}`);
         },
         (error) => {
           const messages = {
@@ -257,7 +260,7 @@
           locationButton.title = locationMessage.textContent;
           locationButton.setAttribute("aria-label", "Try sharing your location again");
         },
-        { enableHighAccuracy: false, maximumAge: 60000, timeout: 10000 }
+        { enableHighAccuracy: true, maximumAge: 0, timeout: 15000 }
       );
     });
   }
@@ -407,7 +410,7 @@
         .join("\n\n");
       const body = `${transcript}\n\nPage: ${window.location.href}`;
       const subject = "New project enquiry via Bharat AI";
-      emailLink.href = `mailto:webthesocialorbit@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      emailLink.href = `mailto:websocialorbit@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       whatsappLink.href = `https://wa.me/918273606310?text=${encodeURIComponent(`Hi Social Orbit, I'd like to discuss a project.\n\n${body}`)}`;
     }
 
