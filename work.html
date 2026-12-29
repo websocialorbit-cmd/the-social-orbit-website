@@ -1366,12 +1366,12 @@
       <div class="wrap">
         <div class="image-wall">
           <div class="image-card reveal">
-            <video src="assets/videos/snapin-ad-film.mp4" poster="assets/images/camera-studio.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Snapin ad film work preview"></video>
+            <video data-deferred-video-src="assets/videos/snapin-ad-film.mp4" poster="assets/images/camera-studio.jpg" autoplay muted loop playsinline preload="none" aria-label="Snapin ad film work preview"></video>
             <span class="image-card__label">Ad films</span>
           </div>
-          <div class="image-card reveal"><video src="assets/videos/work-creative-direction.mp4" poster="assets/images/creative-team.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Creative direction film preview"></video><span class="image-card__label">Creative direction</span></div>
-          <div class="image-card reveal"><video src="assets/videos/work-web.mp4" poster="assets/images/workspace.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Website project preview"></video><span class="image-card__label">Web</span></div>
-          <div class="image-card reveal"><video src="assets/videos/homepage-fragrance-production.mp4" poster="assets/images/studio-light.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Premium fragrance bottle production film"></video><span class="image-card__label">Production</span></div>
+          <div class="image-card reveal"><video data-deferred-video-src="assets/videos/work-creative-direction.mp4" poster="assets/images/creative-team.jpg" autoplay muted loop playsinline preload="none" aria-label="Creative direction film preview"></video><span class="image-card__label">Creative direction</span></div>
+          <div class="image-card reveal"><video data-deferred-video-src="assets/videos/work-web.mp4" poster="assets/images/workspace.jpg" autoplay muted loop playsinline preload="none" aria-label="Website project preview"></video><span class="image-card__label">Web</span></div>
+          <div class="image-card reveal"><video data-deferred-video-src="assets/videos/homepage-fragrance-production.mp4" poster="assets/images/studio-light.jpg" autoplay muted loop playsinline preload="none" aria-label="Premium fragrance bottle production film"></video><span class="image-card__label">Production</span></div>
           <div class="image-card reveal"><img decoding="async" src="assets/images/post-production.jpg" alt="Post-production editing suite with a film timeline" width="1600" height="1067" loading="lazy"><span class="image-card__label">Post</span></div>
         </div>
       </div>
@@ -1446,6 +1446,30 @@
           </div>
         </footer>
       </div>
+  <script>
+    (() => {
+      const previews = document.querySelectorAll("video[data-deferred-video-src]");
+      const loadPreview = (video) => {
+        if (!video.dataset.deferredVideoSrc) return;
+        video.src = video.dataset.deferredVideoSrc;
+        delete video.dataset.deferredVideoSrc;
+        const playback = video.play();
+        if (playback) playback.catch(() => {});
+      };
+      if (!("IntersectionObserver" in window)) {
+        previews.forEach(loadPreview);
+        return;
+      }
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          loadPreview(entry.target);
+          observer.unobserve(entry.target);
+        });
+      }, { rootMargin: "300px 0px" });
+      previews.forEach((video) => observer.observe(video));
+    })();
+  </script>
   <script src="assets/js/site.js?v=seo-uae-image-dimensions-20261206-footer-contact-icons-20261208-email-fix-20261208-sitemap-20261208-footer-instagram-only-20261209-contact-header-20261209-visitor-location-coordinates-20261209"></script>
 </body>
 </html>
